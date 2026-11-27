@@ -1,0 +1,56 @@
+---
+import Base from '../layouts/Base.astro';
+import { EVENTS, ORG_EN } from '../events';
+import { UI, type Lang } from '../i18n';
+const { lang } = Astro.props as { lang: Lang };
+const t = UI[lang];
+const locale = lang === 'fr' ? 'fr-FR' : 'en-GB';
+const now = new Date();
+const thisMonth = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`;
+
+const sorted = [...EVENTS].sort((a, b) => b.date.localeCompare(a.date));
+const years = [...new Set(sorted.map((e) => e.date.slice(0, 4)))];
+const month = (d: string) =>
+  new Date(`${d}-01T12:00:00Z`).toLocaleDateString(locale, { month: 'short', timeZone: 'UTC' }).replace('.', '');
+const org = (o?: string) => (o && lang === 'en' ? ORG_EN[o] ?? o : o);
+const past = sorted.filter((e) => e.date <= thisMonth).length;
+---
+<Base lang={lang} title={t.eventsTitle} description={t.eventsSub} dim={0.7}>
+  <div class="container">
+    <div class="page-panel">
+      <h1 class="page-title">{t.eventsTitle}</h1>
+      <p class="lead">{t.eventsSub}</p>
+      <p class="ev-count">{t.eventsCount(past)}</p>
+      {years.map((y) => (
+        <section class="ev-year">
+          <h2>{y}</h2>
+          <ol class="timeline">
+            {sorted.filter((e) => e.date.startsWith(y)).map((e) => {
+              const soon = e.date > thisMonth;
+              return (
+                <li class:list={['ev', { soon }]}>
+                  <time datetime={e.date}>{month(e.date)}</time>
+                  <div class="ev-body">
+                    <div class="ev-tags">
+                      <span class="ev-type">{t.eventTypes[e.type]}</span>
+                      {e.role && <span class="ev-role">{t.eventRoles[e.role]}</span>}
+                      {soon && <span class="ev-soon">{t.eventsSoon}</span>}
+                    </div>
+                    <h3>{e.link ? <a href={e.link}>{e.title}</a> : e.title}</h3>
+                    {(e.org || e.place) && (
+                      <p class="ev-meta">
+                        {e.org && <span>{org(e.org)}</span>}
+                        {e.place && <span>{e.place}</span>}
+                      </p>
+                    )}
+                    {e.note && <p class="ev-note">{e.note[lang]}</p>}
+                  </div>
+                </li>
+              );
+            })}
+          </ol>
+        </section>
+      ))}
+    </div>
+  </div>
+</Base>
