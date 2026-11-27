@@ -28,7 +28,7 @@ export const EVENTS: SpaceEvent[] = [
   { date: '2026-09', type: 'workshop', title: 'Closed-Door Workshop on the Future of Space Governance', org: 'Sciences Po / ESA' },
   { date: '2026-09', type: 'event', title: 'Cercle Souverain : anticiper, réagir pour ne pas subir', org: 'OTAN' },
   { date: '2026-11', type: 'conference', title: 'Space Power in a Changing World', org: 'IRSEM' },
-  { date: '2026-11', type: 'roundtable', title: 'Simulation d’une cyberattaque dans les Yvelines', org: 'IHEDN' },
+  { date: '2026-11', type: 'roundtable', title: 'Simulation d’une cyberattaque dans les Yvelines', org: 'IHEDN', role: 'speaker' },
   { date: '2027-01', type: 'conference', title: "Surface d'attaque d'un FlatSat", role: 'speaker' },
   { date: '2027-05', type: 'conference', title: 'CYSAT', org: 'CYSAT' },
 ];
